@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mood Music</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <div class="left-panel">
+
+    <div class="left-strip"></div>
+
+    <div class="left-content">
+        <img src="{{ url_for('static', filename='images/vinyl.jpg') }}" class="vinyl-img">
+        <h1 class="app-title">Music Recommender</h1>
+        <p class="tagline">Turn your mood into music 🎧</p>
+    </div>
+
+</div>
+
+    <div class="right-panel">
+
+        <h2>How are you feeling?</h2>
+
+        <form action="/predict" method="POST">
+
+            <textarea name="text" placeholder="Tell me your mood..." class="form-control mb-3"></textarea>
+
+            <button class="btn btn-dark">Get Songs</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
